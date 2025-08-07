@@ -1,0 +1,92 @@
+<!-- Task Form -->
+<div class="p-5 bg-[#1c1c1c] mt-5 rounded text-white">
+  <form
+    (ngSubmit)="createTask()"
+    class="flex flex-col md:flex-row w-full items-start justify-between"
+  >
+    <div class="w-full md:w-1/2 mb-4 md:mb-0">
+      <div>
+        <h3 class="text-sm text-gray-300 mb-0.5">Task Title</h3>
+        <input
+          [(ngModel)]="form.title"
+          name="title"
+          class="text-sm py-1 px-2 w-full rounded outline-none bg-transparent border border-gray-400 mb-4"
+          type="text"
+          placeholder="Make a UI design"
+        />
+      </div>
+      <div>
+        <h3 class="text-sm text-gray-300 mb-0.5">Date</h3>
+        <input
+          [(ngModel)]="form.due_date"
+          name="due_date"
+          class="text-sm py-1 px-2 w-full rounded outline-none bg-transparent border border-gray-400 mb-4"
+          type="date"
+        />
+      </div>
+      <div>
+        <h3 class="text-sm text-gray-300 mb-0.5">Assign to</h3>
+        <select
+          [(ngModel)]="form.employee_id"
+          name="employee_id"
+          class="text-sm py-1 px-2 w-full rounded outline-none bg-[#1c1c1c] border border-gray-400 mb-4"
+        >
+          <option value="" disabled selected>Select Employee</option>
+          <option *ngFor="let emp of employees" [value]="emp.id">
+            {{ emp.name }}
+          </option>
+        </select>
+      </div>
+      <div>
+        <h3 class="text-sm text-gray-300 mb-0.5">Category</h3>
+        <input
+          [(ngModel)]="form.category"
+          name="category"
+          class="text-sm py-1 px-2 w-full rounded outline-none bg-transparent border border-gray-400 mb-4"
+          type="text"
+          placeholder="Design, Dev, etc"
+        />
+      </div>
+    </div>
+
+    <div class="w-full md:w-2/5 flex flex-col items-start">
+      <h3 class="text-sm text-gray-300 mb-0.5">Description</h3>
+      <textarea
+        [(ngModel)]="form.description"
+        name="description"
+        class="w-full h-44 text-sm py-2 px-4 rounded outline-none bg-transparent border border-gray-400 mb-4"
+        placeholder="Task description..."
+      ></textarea>
+      <button
+        class="bg-emerald-500 py-3 hover:bg-emerald-600 px-5 rounded text-sm w-full"
+        type="submit"
+      >
+        Create Task
+      </button>
+    </div>
+  </form>
+</div>
+
+<!-- Task Summary Table -->
+<div class="bg-[#1c1c1c] p-5 rounded mt-5 text-white">
+  <div
+    class="bg-red-400 mb-2 py-2 px-4 flex flex-wrap justify-between rounded"
+  >
+    <h2 class="text-sm font-semibold w-full sm:w-1/5">Employee Name</h2>
+    <h3 class="text-sm font-semibold w-full sm:w-1/5">New Task</h3>
+    <h5 class="text-sm font-semibold w-full sm:w-1/5">Active Task</h5>
+    <h5 class="text-sm font-semibold w-full sm:w-1/5">Completed</h5>
+    <h5 class="text-sm font-semibold w-full sm:w-1/5">Failed</h5>
+  </div>
+
+  <div *ngFor="let emp of taskStats"
+     class="border-2 border-emerald-500 mb-2 py-2 px-4 flex flex-wrap justify-between rounded">
+  
+  <h2 class="text-sm w-full sm:w-1/5">{{ emp.employee_name }}</h2>
+  <h3 class="text-sm w-full sm:w-1/5 text-blue-400">{{ emp.pending }}</h3>
+  <h5 class="text-sm w-full sm:w-1/5 text-yellow-400">{{ emp.in_progress }}</h5>
+  <h5 class="text-sm w-full sm:w-1/5 text-white">{{ emp.completed }}</h5>
+  <h5 class="text-sm w-full sm:w-1/5 text-red-500">0</h5> <!-- No 'failed' field, so show 0 or skip -->
+</div>
+
+</div>
